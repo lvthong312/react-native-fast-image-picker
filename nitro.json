@@ -1,0 +1,17 @@
+{
+  "cxxNamespace": ["fastimagepicker"],
+  "ios": {
+    "iosModuleName": "FastImagePicker"
+  },
+  "android": {
+    "androidNamespace": ["fastimagepicker"],
+    "androidCxxLibName": "fastimagepicker"
+  },
+  "autolinking": {
+    "FastImagePicker": {
+      "swift": "FastImagePicker",
+      "kotlin": "FastImagePicker"
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}

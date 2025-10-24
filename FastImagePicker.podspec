@@ -14,15 +14,33 @@ Pod::Spec.new do |s|
   s.source       = { :git => "https://github.com/lvthong312/react-native-fast-image-picker.git", :tag => "#{s.version}" }
 
 
-  s.source_files = [
+  # s.source_files = [
+  #   "ios/**/*.{swift}",
+  #   "ios/**/*.{m,mm}",
+  #   "cpp/**/*.{hpp,cpp}",
+  # ]
+s.source_files = [
     "ios/**/*.{swift}",
     "ios/**/*.{m,mm}",
     "cpp/**/*.{hpp,cpp}",
-  ]
+    # THÊM CÁC FILE NITRO C++ GENERATED
+    "nitrogen/generated/shared/cpp/*.hpp",
+    "nitrogen/generated/shared/cpp/*.cpp",
+]
 
+# ĐỊNH NGHĨA CÁC HEADER CÔNG KHAI
+s.public_header_files = [
+    "ios/**/*.h", # Các header Objective-C/C++ thông thường
+    "nitrogen/generated/shared/cpp/*.hpp", # Tường minh thêm các header Nitro
+]
+
+s.preserve_paths = [
+    "nitrogen/generated/shared/cpp/*.hpp",
+    "nitrogen/generated/shared/cpp/*.cpp",
+    # ... và các file generated khác nếu cần
+]
   s.dependency 'React-jsi'
   s.dependency 'React-callinvoker'
-
   load 'nitrogen/generated/ios/FastImagePicker+autolinking.rb'
   add_nitrogen_files(s)
 
